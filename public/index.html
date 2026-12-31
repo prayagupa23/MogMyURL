@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="preload" href="/assets/instrument.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <title>MogMyURL</title>
+  <meta name="description" content="Compose a website showcase with laptop and phone mockups. Customize the scene and preview it in motion.">
+  <link rel="preload" href="/assets/house.webp" as="image">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/film.css">
+  <link rel="stylesheet" href="/features.css">
+  <link rel="stylesheet" href="/hero.css">
+  <script type="module" src="/home.js"></script>
+</head>
+<body class="opening">
+  <header class="topbar">
+    <a href="/" class="brand" aria-label="MogMyURL home"><img class="symbol" src="/assets/mark.svg" alt=""><img class="wordmark" src="/assets/wordmark.svg" alt="MogMyURL"></a>
+    <nav id="links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="/recorder.html">Recorder</a>
+    </nav>
+    <a class="primary" id="open" href="/editor.html">Open editor <i data-icon="diagonal"></i></a>
+    <button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false"><i data-icon="menu"></i></button>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-frame">
+        <div class="hero-intro">
+          <h1 id="hero-title"><span>Make your website</span> <em>worth showing off.</em></h1>
+          <p>Turn any website into a polished device mockup or animated showcase.</p>
+          <form class="url-form">
+            <i data-icon="link"></i>
+            <input aria-label="Website URL" name="website" placeholder="Paste your website URL" inputmode="url" autocomplete="url" spellcheck="false" maxlength="2048" required>
+            <button class="primary">Create showcase <i data-icon="arrow"></i></button>
+          </form>
+        </div>
+        <div class="gallery" role="group" aria-label="Showcase examples">
+          <div class="gallery-stage">
+            <button id="prev" aria-label="Previous example" class="circle"><i data-icon="back"></i></button>
+            <a id="example" href="/editor.html" aria-label="Edit example"><div class="scene" aria-hidden="true"></div></a>
+            <button id="next" aria-label="Next example" class="circle"><i data-icon="arrow"></i></button>
+          </div>
+          <div class="gallery-meta">
+            <span id="caption" aria-live="polite"></span>
+            <div class="dots"></div>
+            <a class="line-link" href="#how">Scroll to explore <span>↓</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="how" aria-labelledby="how-title">
+      <div class="film">
+        <div class="film-top">
+          <h2 id="how-title" class="label"><img src="/assets/mark.svg" alt=""> How it works</h2>
+          <a class="line-link" href="#features">Skip to features ↓</a>
+        </div>
+        <div class="story">
+          <div class="chapters">
+            <article>
+              <span aria-hidden="true">01</span>
+              <h3>Paste <em>your URL.</em></h3>
+              <p>Start with a public website or upload a recording you already have.</p>
+            </article>
+            <article hidden>
+              <span aria-hidden="true">02</span>
+              <h3>Frame <em>your work.</em></h3>
+              <p>Choose your devices, adjust the background and shadow, then preview the camera move.</p>
+            </article>
+            <article hidden>
+              <span aria-hidden="true">03</span>
+              <h3>Export <em>&amp; share.</em></h3>
+              <p>Save a website tour as an MP4 with Recorder. Exporting the styled scene is coming later.</p>
+            </article>
+          </div>
+          <div class="demo" aria-hidden="true">
+            <div class="matte"></div>
+            <div class="scene"></div>
+            <div class="address"><i data-icon="link"></i><span>tide.studio</span><i data-icon="arrow"></i></div>
+            <div class="handles"><b></b><b></b><b></b><b></b></div>
+            <div class="tools"><i data-icon="laptop"></i><i data-icon="phone"></i><i data-icon="pair"></i><i data-icon="settings"></i></div>
+            <div class="share"><i data-icon="upload"></i> Undercurrent.mp4</div>
+          </div>
+        </div>
+        <div class="film-bottom">
+          <div class="steps" role="group" aria-label="Showcase steps">
+            <button aria-pressed="true">01 <span>Website</span></button>
+            <button aria-pressed="false">02 <span>Customize</span></button>
+            <button aria-pressed="false">03 <span>Export</span></button>
+          </div>
+          <a href="/editor.html?sample=1" class="text-link">Try this example <i data-icon="diagonal"></i></a>
+        </div>
+      </div>
+    </section>
+    <section id="features" aria-labelledby="features-title">
+      <div class="feature-title">
+        <span class="label">Features</span>
+        <h2 id="features-title">Set the <em>scene.</em></h2>
+      </div>
+      <div class="feature-list">
+        <details name="features" open>
+          <summary>Device mockups</summary>
+          <p>Frame your site in a laptop, a phone, or both together. Switch layouts to see how the two views fit.</p>
+        </details>
+        <details name="features">
+          <summary>Customization</summary>
+          <p>Choose the canvas shape and background. Adjust the scale, position, rotation and shadow of your devices.</p>
+        </details>
+        <details name="features">
+          <summary>Animation</summary>
+          <p>Play a gentle camera move and scrub through the six-second preview to find your favorite frame.</p>
+        </details>
+        <details name="features">
+          <summary>Recording &amp; export</summary>
+          <p>The <a href="/recorder.html">website recorder</a> saves a browsing session as an MP4. Exporting the styled device scene is still in development.</p>
+        </details>
+      </div>
+      <div class="feature-art" role="group" aria-label="Interactive feature preview" data-feature="devices">
+        <div class="feature-index" aria-hidden="true"><span>01</span> / 04</div>
+        <div class="feature-arrows">
+          <button aria-label="Previous feature"><i data-icon="back"></i></button>
+          <button aria-label="Next feature"><i data-icon="arrow"></i></button>
+        </div>
+        <div class="feature-stage" aria-hidden="true">
+          <div class="ink"></div>
+          <div class="orbit"><i></i><i></i></div>
+          <div class="drift">
+            <div class="scene"></div>
+            <div class="selection"><b></b><b></b><b></b><b></b></div>
+          </div>
+          <div class="strip"></div>
+        </div>
+        <div class="feature-dock">
+          <div role="group" aria-label="Preview device" data-demo="devices">
+            <button aria-label="Laptop" data-layout="laptop"><i data-icon="laptop"></i></button>
+            <button aria-label="Laptop and phone" data-layout="pair" aria-pressed="true"><i data-icon="pair"></i></button>
+            <button aria-label="Phone" data-layout="phone"><i data-icon="phone"></i></button>
+          </div>
+          <div role="group" aria-label="Preview background" data-demo="customize" hidden>
+            <button aria-label="Porcelain" style="--tone:#f4f4f2"></button>
+            <button aria-label="Silver" style="--tone:#cdcdcd" aria-pressed="true"></button>
+            <button aria-label="Graphite" style="--tone:#575757"></button>
+            <button aria-label="Ink" style="--tone:#171717"></button>
+          </div>
+          <div role="group" aria-label="Camera preview" data-demo="motion" hidden>
+            <button aria-label="Play preview"><i data-icon="play"></i></button>
+            <input aria-label="Preview time in seconds" type="range" min="0" max="6" step=".01" value="0">
+            <time>0:00</time>
+          </div>
+          <a class="primary" href="/recorder.html" data-demo="record" hidden>Open recorder <i data-icon="diagonal"></i></a>
+        </div>
+      </div>
+    </section>
+    <section class="end">
+      <img src="/assets/house.webp" alt="">
+      <h2>Show off <em>your work.</em></h2>
+      <a class="primary" href="/editor.html">Create showcase <i data-icon="arrow"></i></a>
+    </section>
+  </main>
+  <footer><a href="/" class="brand" aria-label="MogMyURL home"><img class="symbol" src="/assets/mark.svg" alt=""><img class="wordmark" src="/assets/wordmark.svg" alt="MogMyURL"></a><small class="copyright">© 2026 Prayag · MogMyURL™</small><a href="#">Back to top ↑</a></footer>
+</body>
+</html>

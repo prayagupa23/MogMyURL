@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="preload" href="/assets/instrument.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <title>MogMyURL</title>
+  <link rel="stylesheet" href="/recorder.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a href="/" class="brand" aria-label="MogMyURL home"><img class="symbol" src="/assets/mark.svg" alt=""><img class="wordmark" src="/assets/wordmark.svg" alt="MogMyURL"></a><a class="primary" href="/editor.html">Open editor ↗</a></header>
+  <main>
+    <h1>Website <em>recorder.</em></h1>
+    <p>Record a tour of up to 12 public pages in one MP4. This captures the website alone, without a device frame.</p>
+    <form id="record-form" class="record-form" novalidate>
+          <label for="website-url">WEBSITE URL</label>
+          <div class="url-form">
+            <span class="input-icon" aria-hidden="true">↗</span>
+            <input id="website-url" name="url" type="url" placeholder="https://yourwebsite.com" autocomplete="url" spellcheck="false" required>
+            <button class="primary" id="record-button" type="submit">
+              <span class="button-label">Record my website</span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <p class="form-note">Public websites only. Your recording stays on this device.</p>
+        </form>
+
+        <section id="progress-panel" class="progress-panel" aria-live="polite" hidden>
+          <div class="progress-heading">
+            <span id="progress-message">Getting things ready…</span>
+            <span id="progress-count" class="progress-count"></span>
+          </div>
+          <div class="progress-track"><span id="progress-bar"></span></div>
+          <p id="progress-detail" class="progress-detail">This can take a little while for larger websites.</p>
+        </section>
+
+        <section id="result-panel" class="result-panel" aria-live="polite" hidden>
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <div class="result-copy">
+            <h2>Recording is ready to download!</h2>
+            <p>Your website is all wrapped up in one MP4.</p>
+          </div>
+          <a id="download-button" class="primary" href="#">
+            Download MP4 <span aria-hidden="true">↓</span>
+          </a>
+        </section>
+
+        <p id="error-message" class="error-message" role="alert" hidden></p>
+      
+
+  </main>
+</body>
+</html>

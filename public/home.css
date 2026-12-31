@@ -1,0 +1,11 @@
+.end { position:relative;isolation:isolate;overflow:hidden;padding:clamp(110px,19svh,260px) 20px;text-align:center;background:#101010;color:white }
+.end img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.46;z-index:-1 }
+.end h2 { font-size:clamp(54px,9vw,158px) }
+.end a { margin-top:32px;background:white;color:#111 }
+.end a:hover { background:#eee }
+footer { height:100px;gap:16px }
+footer .copyright { font-size:13px;font-weight:400;color:var(--secondary);opacity:.65;letter-spacing:.01em }
+@media(max-width:600px){
+  footer { height:auto;flex-wrap:wrap;padding-block:22px;gap:10px 18px }
+  footer .copyright { order:3;flex-basis:100% }
+}

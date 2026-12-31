@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="preload" href="/assets/instrument.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <title>MogMyURL</title>
+  <link rel="stylesheet" href="/editor.css">
+  <script type="module" src="/editor.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand" aria-label="MogMyURL home"><img class="symbol" src="/assets/mark.svg" alt=""><img class="wordmark" src="/assets/wordmark.svg" alt="MogMyURL"></a>
+    <button id="source" title="Change website or recording">
+      <i class="source-image"><i data-icon="link"></i></i>
+      <span>Example site</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="actions">
+      <button id="undo" title="Undo (Ctrl / ⌘ Z)" aria-label="Undo" disabled><svg viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12h-3M9 4 4 9l5 5"/></svg></button>
+      <button id="redo" title="Redo (Ctrl / ⌘ Shift Z)" aria-label="Redo" disabled><svg viewBox="0 0 24 24"><path d="M20 9H10a6 6 0 0 0 0 12h3M15 4l5 5-5 5"/></svg></button>
+      <button class="primary" id="preview" aria-label="Preview" title="Preview"><i data-icon="play"></i> Preview</button>
+      <button id="export" title="Export current frame as PNG" aria-label="Export PNG">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        <span>Export PNG</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="workspace" aria-label="Scene preview">
+      <div class="stage">
+        <div class="canvas" tabindex="0" aria-label="Device position. Drag or use the arrow keys to move. Double-click to center.">
+          <div class="scene"></div>
+          <div class="guides" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="toolbar" role="group" aria-label="Device layout">
+        <button data-device="laptop" title="Laptop" aria-label="Laptop"><i data-icon="laptop"></i></button>
+        <button data-device="phone" title="Phone" aria-label="Phone"><i data-icon="phone"></i></button>
+        <button data-device="pair" title="Both devices" aria-label="Both devices" aria-pressed="true"><i data-icon="pair"></i></button>
+        <hr>
+        <button id="flip" aria-pressed="false" title="Swap sides" aria-label="Swap sides"><i data-icon="flip"></i></button>
+        <button id="grid" aria-pressed="false" title="Composition grid (G)" aria-label="Composition grid"><svg viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg></button>
+        <button id="still" hidden title="Save current frame as PNG" aria-label="Save current frame as PNG"><svg viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4v14H3z"/><circle cx="12" cy="12.5" r="4"/></svg></button>
+        <button id="settings" aria-label="Scene properties" aria-controls="inspector" aria-expanded="false"><i data-icon="settings"></i></button>
+      </div>
+      <div id="capture" hidden>
+        <small class="label" id="process"></small>
+        <span role="status" id="stage"></span>
+        <div class="meter"><progress max="100" value="0" aria-labelledby="stage"></progress><output aria-live="off"></output></div>
+        <button id="cancel-capture">Cancel</button>
+      </div>
+    </section>
+    <form id="inspector">
+      <div class="panel-title">
+        <h2>Scene</h2>
+        <button type="reset" title="Reset scene" aria-label="Reset scene"><i data-icon="reset"></i></button>
+        <button id="close-panel" type="button" aria-label="Close properties"><i data-icon="close"></i></button>
+      </div>
+      <fieldset>
+        <legend>Aspect ratio</legend>
+        <div class="ratios"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Background</legend>
+        <div class="swatches">
+          <label title="Custom background"><span>+</span><input id="background" aria-label="Custom background" type="color" value="#ffffff"></label>
+        </div>
+        <input type="hidden" id="gradient" value="">
+        <div class="swatches gradients" role="group" aria-label="Gradient backgrounds"></div>
+      </fieldset>
+      <fieldset class="transform">
+        <legend>Transform</legend>
+        <div class="setting">
+          <label for="scale">Scale</label>
+          <input type="range" id="scale" min="30" max="170" value="100">
+        </div>
+        <div class="position">
+          <span>Position</span>
+          <button type="button" id="center" title="Center devices" aria-label="Center devices">
+            <svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16M4 8V4h4m8 0h4v4m0 8v4h-4M8 20H4v-4"/></svg>
+          </button>
+          <label>X<input id="x" type="number" min="-50" max="50" value="0" aria-label="Horizontal position in percent"></label>
+          <label>Y<input id="y" type="number" min="-50" max="50" value="0" aria-label="Vertical position in percent"></label>
+        </div>
+        <div class="setting">
+          <label for="angle">Rotation</label>
+          <input type="range" id="angle" min="-45" max="45" value="0">
+        </div>
+        <div class="setting">
+          <label for="shadow">Shadow</label>
+          <input type="range" id="shadow" min="0" max="100" value="80">
+        </div>
+      </fieldset>
+      <fieldset class="motion">
+        <legend>Device entrance</legend>
+        <label class="select">
+          <svg viewBox="0 0 24 24"><path d="M3 18c8 0 6-12 18-12m-5-4 5 4-5 4M3 22h2m3-1 2-1m2-2 1-1"/></svg>
+          <select id="entrance" aria-label="Device entrance">
+            <option value="rise">Soft rise</option>
+            <option value="glide">Glide in</option>
+            <option value="reveal">Pivot reveal</option>
+            <option value="none">None</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset class="motion">
+        <legend>Camera motion</legend>
+        <label class="select">
+          <svg viewBox="0 0 24 24"><path d="M2 19C16 19 8 5 22 5M2 15v4h4M18 5h4v4"/></svg>
+          <select id="motion" aria-label="Camera motion">
+            <option value="push">Slow push</option>
+            <option value="pull">Pull back</option>
+            <option value="drift">Side drift</option>
+            <option value="orbit">Arc</option>
+            <option value="scroll">Page scroll</option>
+            <option value="still">Still</option>
+          </select>
+        </label>
+      </fieldset>
+    </form>
+    <section class="timeline" aria-label="Animation timeline">
+      <div class="controls">
+        <div class="readout"><time>00:00.00</time> <span>/</span> <span id="total">00:06</span></div>
+        <div class="transport">
+          <button id="restart" title="Return to start" aria-label="Return to start"><i data-icon="restart"></i></button>
+          <button id="play" title="Play / pause (Space)" aria-label="Play"><i data-icon="play"></i></button>
+          <button id="finish" title="Jump to end" aria-label="Jump to end"><i data-icon="restart"></i></button>
+        </div>
+        <div class="view">
+          <label class="select">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <select id="duration" aria-label="Duration">
+              <option value="10">10s</option><option value="20" selected>20s</option><option value="40">40s</option>
+            </select>
+          </label>
+          <button id="expand" title="Expand preview" aria-label="Expand preview"><i data-icon="full"></i></button>
+        </div>
+      </div>
+      <div class="track">
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="frames" aria-hidden="true"></div>
+        <div class="needle"></div>
+        <input aria-label="Playback time in seconds" type="range" min="0" max="6" step=".01" value="0" id="seek">
+      </div>
+    </section>
+  </main>
+  <div id="notice" role="status"></div>
+  <dialog aria-labelledby="change-title">
+    <button id="dismiss" aria-label="Close"><i data-icon="close"></i></button>
+    <h2 id="change-title">Choose <em>a source.</em></h2>
+    <form class="url-form">
+      <i data-icon="link"></i>
+      <input aria-label="Website URL" name="website" placeholder="Paste a public URL" inputmode="url" maxlength="2048" spellcheck="false" required>
+      <button class="primary">Record</button>
+    </form>
+    <p id="capture-error" role="alert" hidden></p>
+    <div class="lengths" role="radiogroup" aria-label="Recording length">
+      <label><input type="radio" name="length" value="10">10s</label>
+      <label><input type="radio" name="length" value="20" checked>20s</label>
+      <label><input type="radio" name="length" value="40">40s</label>
+      <label><input type="radio" name="length" value="full">Full site</label>
+    </div>
+    <p id="length-help">Record a smooth scroll on desktop and mobile, or use an existing recording.</p>
+    <input type="file" id="file" accept="video/mp4,video/webm,video/quicktime,.mov,.mp4,.webm" hidden>
+    <button id="upload"><i data-icon="upload"></i> Choose or drop a recording</button>
+    <p id="file-error" role="alert" hidden>Choose an MP4, MOV or WebM up to 250 MB.</p>
+    <h3 class="label">Sample websites</h3>
+    <div class="samples"></div>
+  </dialog>
+  <dialog id="result" aria-labelledby="result-title">
+    <button id="close-result" aria-label="Close"><i data-icon="close"></i></button>
+    <h2 id="result-title"></h2>
+    <p></p>
+    <a id="download" class="primary">Download MP4</a>
+    <button id="retry-export" class="primary">Retry export</button>
+  </dialog>
+</body>
+</html>
