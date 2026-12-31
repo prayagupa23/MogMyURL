@@ -1,0 +1,6 @@
+node_modules
+output
+debug.log
+.git
+.env
+

@@ -8,6 +8,7 @@ import { createShowcaseRouter } from './routes/showcase.js';
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 const app = express();
 const port = Number(process.env.PORT) || 3000;
+const host = process.env.HOST || '127.0.0.1';
 
 app.disable('x-powered-by');
 app.use('/api', mockupRouter);
@@ -24,6 +25,6 @@ app.use((error, request, response, next) => {
   response.status(500).json({ error: 'Something went wrong. Please try again.' });
 });
 
-app.listen(port, '127.0.0.1', () => {
-  console.log(`MogMyURL is running at http://127.0.0.1:${port}`);
+app.listen(port, host, () => {
+  console.log(`MogMyURL is running at http://${host}:${port}`);
 });
