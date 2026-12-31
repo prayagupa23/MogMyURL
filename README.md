@@ -22,29 +22,41 @@ Express serves the local interface. One recording or render runs at a time. Unde
 
 ## Requirements
 
-- Windows 10 or 11
-- Node.js 20.3 or newer
-- FFmpeg with libvpx-vp9 and libx264, and FFprobe on `PATH` for imports
+- Node.js 20.3 or newer (or Docker)
+- FFmpeg with `libvpx-vp9` and `libx264`, and FFprobe on `PATH`
 - A modern browser with H.264 MP4 or VP9 WebM playback support
 - Internet access to install Chromium and to browse the public website
 
-## Install on Windows
+## Quick Start (Clone & Run)
 
 For the original interface typography, download [Satoshi from Fontshare](https://www.fontshare.com/fonts/satoshi) and copy `Fonts/WEB/fonts/Satoshi-Variable.woff2` from its package into `public/assets/`. This webfont is excluded from Git. Without it the UI falls back to a system sans-serif. Instrument Serif and the logo outlines are included.
 
-Open PowerShell in the project folder:
+Clone the repository and install dependencies:
 
-```powershell
+```bash
+git clone https://github.com/prayagupa23/MogMyURL.git
+cd MogMyURL
 npm install
 npx playwright install chromium
-winget install Gyan.FFmpeg
 ```
 
-After installing FFmpeg, close and reopen PowerShell, then confirm it is available:
+Install FFmpeg & FFprobe:
+- **Windows (PowerShell):** `winget install Gyan.FFmpeg` (then close and reopen PowerShell)
+- **macOS (Homebrew):** `brew install ffmpeg`
+- **Ubuntu / Debian:** `sudo apt-get update && sudo apt-get install -y ffmpeg`
 
-```powershell
+Confirm FFmpeg is available:
+
+```bash
 ffmpeg -version
 ffprobe -version
+```
+
+### Run with Docker (optional)
+
+```bash
+docker build -t mogmyurl .
+docker run --rm -p 3000:3000 --shm-size=1gb mogmyurl
 ```
 
 ## Start MogMyURL
@@ -84,6 +96,11 @@ MogMyURL listens on `127.0.0.1`. The recorder and screenshot capture check HTTP(
 
 Run the focused automated tests with:
 
-```powershell
+```bash
 npm test
 ```
+
+## Sample Output & Licenses
+
+- Sample exported showcase: [demo/linear-showcase.mp4](demo/linear-showcase.mp4)
+- Copyright & third-party licenses: [licenses.md](licenses.md)

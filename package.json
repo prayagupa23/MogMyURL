@@ -1,6 +1,12 @@
 {
   "name": "mogmyurl",
   "version": "1.0.0",
+  "description": "Turn any public website into a polished device mockup or animated showcase.",
+  "author": "Prayag",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/prayagupa23/MogMyURL.git"
+  },
   "private": true,
   "type": "module",
   "scripts": {
