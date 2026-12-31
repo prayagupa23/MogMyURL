@@ -3,7 +3,7 @@
 ## MogMyURL
 
 Copyright © 2026 Prayag. All rights reserved.  
-MogMyURL™ and its original branding, interface, and source code are the work of Prayag.
+MogMyURL™ and its original branding, interface, and source code are the work of Prayag Upadhyaya.
 
 ---
 
