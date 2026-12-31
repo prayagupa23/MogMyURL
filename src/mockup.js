@@ -10,8 +10,9 @@ const viewports = [
 
 export async function withBrowser(signal, work, args = []) {
   signal.throwIfAborted();
-  const browser = await chromium.launch({ headless:true, timeout:12000, args,
-    ...(args.includes('--enable-gpu') ? {channel:'chromium'} : {}) });
+  const launchArgs = args.includes('--disable-dev-shm-usage') ? args : ['--disable-dev-shm-usage', ...args];
+  const browser = await chromium.launch({ headless:true, timeout:12000, args: launchArgs,
+    ...(launchArgs.includes('--enable-gpu') ? {channel:'chromium'} : {}) });
   const close = () => browser.close().catch(() => {});
   signal.addEventListener('abort', close, { once:true });
   try {

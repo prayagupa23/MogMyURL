@@ -72,7 +72,7 @@ export async function recordWebsite(startUrl, outputPath, onProgress = () => {},
 } = {}) {
   const startedAt = Date.now();
   const emit = (progress) => onProgress(progress);
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, args: ['--disable-dev-shm-usage'] });
   let context;
 
   try {

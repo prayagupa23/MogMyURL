@@ -41,12 +41,13 @@ export function convertToMp4(inputPath, outputPath, { width, height, fps }) {
 }
 
 export function encodeFrames(frames, output, fps, signal, webm) {
+  const threads = String(Math.max(1, Number(process.env.FFMPEG_THREADS) || 4));
   const codec = webm
     ? ['-c:v','libvpx-vp9','-deadline','realtime','-cpu-used','5','-row-mt','1','-b:v','0','-crf','20']
     : ['-c:v','libx264','-preset','veryfast','-crf','14','-movflags','+faststart'];
   return encode([
     '-f','image2pipe','-framerate',String(fps),'-c:v','mjpeg','-i','pipe:0',
-    '-an','-pix_fmt','yuv420p','-threads','4','-g','30',...codec,output,
+    '-an','-pix_fmt','yuv420p','-threads',threads,'-g','30',...codec,output,
   ],signal,frames);
 }
 

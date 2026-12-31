@@ -100,7 +100,7 @@ export function createShowcaseRouter({root=storage,validate=validateUrl} = {}) {
       progress(kind === 'record' ? 'Recording ready' : 'MP4 ready',100);
       job.status = 'complete';
     } catch (error) {
-      if (kind === 'export' && !signal.aborted) console.error('Showcase export failed:',error.message);
+      if (!signal.aborted) console.error(`Showcase ${kind} failed:`, error.message);
       job.error = failure(error,job,signal);
       job.status = controller.signal.aborted ? 'cancelled' : 'failed';
       controller.abort();
