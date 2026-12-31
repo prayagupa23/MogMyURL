@@ -2,7 +2,8 @@
 
 ## MogMyURL
 
-Copyright © 2026 Prayag. All rights reserved.  
+Copyright © 2026 Prayag Upadhyaya  
+Licensed under the **MIT License** — see [LICENSE](LICENSE) for full terms.  
 MogMyURL™ and its original branding, interface, and source code are the work of Prayag Upadhyaya.
 
 ---
