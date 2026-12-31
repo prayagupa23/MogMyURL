@@ -2,6 +2,8 @@
 
 MogMyURL makes your website worth showing off. The goal is to turn a live site into a polished device mockup or animated showcase for a portfolio, social post, or client presentation.
 
+![MogMyURL Showcase](public/assets/mogmyurl-showcase-silent.webp)
+
 **Smooth Showcase** turns a public website into a silent device video. Paste a URL on the homepage or choose a source in the editor, pick a length and select **Record**.
 
 - **10s, 20s (default) or 40s** capture the opening of the selected page. The camera holds on the hero and the page scrolls with a gentle start and finish. Longer presets travel farther. On a short page, the capture includes its own animations and any available scroll.
